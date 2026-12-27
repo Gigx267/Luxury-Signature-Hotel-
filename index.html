@@ -1,167 +1,1173 @@
-
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="author" content="Untree.co">
-  <link rel="shortcut icon" href="logo.PNG">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Signature — Osapa London, Lekki | Curated Serviced Residences</title>
+  <meta name="description" content="At Luxury Signature, indulge in an experience that transcends the ordinary. Fully furnished luxury apartments in the heart of Osapa London, Lekki, Lagos." />
 
-  <meta name="description" content="At luxury SignaturIndulge in an experience that transcends the ordinary, where comfort, style, and convenience converge to create the perfect hotel room retreat. Book now to elevate your stay to new heights of luxury and relaxatione our fully furnished apartments are a curated haven that combines modern amenities with a touch of elegance to make your stay truly memorable." />
-  <meta name="keywords" content="At luxury SignaturIndulge in an experience that transcends the ordinary, where comfort, style, and convenience converge to create the perfect hotel room retreat. Book now to elevate your stay to new heights of luxury and relaxatione our fully furnished apartments are a curated haven that combines modern amenities with a touch of elegance to make your stay truly memorable." />
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:400,500i,700|Roboto:300,400,500,700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E0E0C',
+            charcoal: '#161613',
+            alabaster: '#F4F1EA',
+            champagne: '#C8A97E',
+            'champagne-light': '#DCC39E',
+            linen: '#A39E93',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-    <link rel="stylesheet" href="css/vendor/icomoon/style.css">
-    <link rel="stylesheet" href="css/vendor/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/vendor/aos.css">
-    <link rel="stylesheet" href="css/vendor/animate.min.css">
-    <link rel="stylesheet" href="css/vendor/bootstrap.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Theme Style -->
-    <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Custom Editorial Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0E0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33312C;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8A97E;
+    }
 
-    <title>Luxury signature  </title>
-  </head>
-  <body>
+    /* Subtle Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.03;
+      background-image: radial-gradient(#F4F1EA 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
 
-    <div id="untree_co--overlayer"></div>
-    <div class="loader">
-      <div class="spinner-border text-primary" role="status">
-        <span class="sr-only">Loading...</span>
+    /* Hero Ken Burns Animation */
+    .hero-slide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.4s;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .hero-slide .hero-bg {
+      transform: scale(1.0);
+      transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-slide.active .hero-bg {
+      transform: scale(1.08);
+    }
+
+    /* Text Stagger Reveal inside Active Hero Slide */
+    .hero-slide .hero-text-el {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease 0.3s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+    .hero-slide.active .hero-text-el {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-slide.active .hero-text-el.delay-1 {
+      transition-delay: 0.45s;
+    }
+    .hero-slide.active .hero-text-el.delay-2 {
+      transition-delay: 0.6s;
+    }
+
+    /* Progress Bar Animation */
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .progress-active {
+      animation: progressFill 7s linear forwards;
+    }
+
+    /* Slow-moving image backdrops for the suites and amenities sections */
+    .section-image-slider {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .section-image-slider::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14,14,12,.94), rgba(14,14,12,.78)), linear-gradient(0deg, rgba(14,14,12,.88), rgba(14,14,12,.48));
+    }
+    .section-image-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: sectionImageSlide 18s ease-in-out infinite;
+    }
+    .section-image-slider img:nth-child(2) { animation-delay: 6s; }
+    .section-image-slider img:nth-child(3) { animation-delay: 12s; }
+    @keyframes sectionImageSlide {
+      0% { opacity: 0; transform: translateX(5%) scale(1.04); }
+      8%, 30% { opacity: 1; transform: translateX(0) scale(1.08); }
+      38%, 100% { opacity: 0; transform: translateX(-5%) scale(1.1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section-image-slider img { animation: none; }
+      .section-image-slider img:first-child { opacity: 1; transform: none; }
+    }
+
+    /* Scroll Reveal Utilities */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Editorial Underline */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 1px;
+      background-color: #C8A97E;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-underline:hover::after {
+      width: 100%;
+    }
+
+    /* Date input dark styling */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.2) saturate(0.5);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-alabaster font-sans antialiased selection:bg-champagne selection:text-obsidian overflow-x-hidden">
+  <!-- Subtle Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ==================== 1. HEADER / STICKY NAVIGATION ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12 lg:px-16">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="./index.html" class="group flex flex-col leading-none">
+        <span class="font-serif text-2xl md:text-[26px] tracking-[0.06em] text-alabaster font-normal">
+          LUXURY <span class="italic text-champagne font-light">Signature</span>
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.35em] text-linen mt-1 group-hover:text-champagne transition-colors">
+          Osapa London · Lekki
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-9 text-[11px] uppercase tracking-[0.22em] text-alabaster/80">
+        <a href="./index.html" class="link-underline hover:text-alabaster transition-colors">Home</a>
+        <a href="./rooms.html" class="link-underline hover:text-alabaster transition-colors">Suites</a>
+        <a href="./amenities.html" class="link-underline hover:text-alabaster transition-colors">Amenities</a>
+        <a href="./gallery.html" class="link-underline hover:text-alabaster transition-colors">Gallery</a>
+        <a href="./about.html" class="link-underline hover:text-alabaster transition-colors">About Us</a>
+        <a href="./contact.html" class="link-underline hover:text-alabaster transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Social -->
+      <div class="hidden lg:flex items-center gap-6">
+        <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-alabaster/70 hover:text-champagne transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <button onclick="openBookingModal()" class="px-6 py-2.5 border border-champagne/60 text-[11px] uppercase tracking-[0.2em] text-alabaster hover:bg-champagne hover:text-obsidian transition-all duration-300 rounded-sm">
+          Reserve Your Stay
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Trigger -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 text-alabaster hover:text-champagne transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-xl transform translate-x-full transition-transform duration-500 flex flex-col justify-between p-8 lg:hidden">
+    <div class="flex items-center justify-between">
+      <span class="font-serif text-2xl tracking-[0.06em] text-alabaster">
+        LUXURY <span class="italic text-champagne font-light">Signature</span>
+      </span>
+      <button id="mobile-close-btn" aria-label="Close menu" class="p-2 text-alabaster hover:text-champagne">
+        <i data-lucide="x" class="w-7 h-7"></i>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-6 font-serif text-4xl font-light text-alabaster/90">
+      <a href="index.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Home</a>
+      <a href="./rooms.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Suites &amp; Rooms</a>
+      <a href="./amenities.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Amenities</a>
+      <a href="./gallery.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Gallery</a>
+      <a href="./about.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">About Us</a>
+      <a href="./contact.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Contact</a>
+    </nav>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col gap-4">
+      <button onclick="openBookingModal(); toggleMobileDrawer(false);" class="w-full py-4 bg-champagne text-obsidian text-xs uppercase tracking-[0.22em] font-medium rounded-sm">
+        Reserve Your Stay
+      </button>
+      <div class="flex items-center justify-between text-xs text-linen tracking-widest uppercase">
+        <span>Osapa London, Lekki</span>
+        <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" class="text-champagne flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i> @luxurysignaturehomes
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. FULL-BLEED HERO CAROUSEL ==================== -->
+  <section id="home" class="relative w-full min-h-[100svh] lg:h-screen lg:min-h-[760px] lg:max-h-[1080px] overflow-hidden bg-obsidian flex flex-col justify-between">
+  
+  <!-- Slide 01 -->
+  <div class="hero-slide active absolute inset-0 w-full h-full">
+    <div class="hero-bg absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-[8000ms] ease-out" style="background-image: url('./rr%20(2).jpeg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/40 to-obsidian/95"></div>
+    <div class="absolute inset-0 bg-radial from-transparent via-obsidian/15 to-obsidian/60"></div>
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex flex-col justify-center items-center text-center pt-20 pb-64 md:pb-48 lg:pb-36">
+      <p class="hero-text-el inline-flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.42em] text-champagne mb-6">
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+        Curated Serviced Residences · Lagos
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+      </p>
+      <h1 class="hero-text-el delay-1 font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-alabaster leading-[1.04] max-w-5xl tracking-tight drop-shadow-sm">
+        Luxury in the Heart of <span class="italic font-normal text-champagne-light">Osapa London</span>
+      </h1>
+      <p class="hero-text-el delay-2 mt-6 text-sm md:text-base text-alabaster/80 max-w-xl font-light tracking-wide leading-relaxed">
+        A place leaving you feeling rejuvenated and pampered.
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 02 -->
+  <div class="hero-slide absolute inset-0 w-full h-full">
+    <div class="hero-bg absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-[8000ms] ease-out" style="background-image: url('./rr%20(1).jpeg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/40 to-obsidian/95"></div>
+    <div class="absolute inset-0 bg-radial from-transparent via-obsidian/15 to-obsidian/60"></div>
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex flex-col justify-center items-center text-center pt-20 pb-64 md:pb-48 lg:pb-36">
+      <p class="hero-text-el inline-flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.42em] text-champagne mb-6">
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+        Quiet Luxury · Unmatched Calm
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+      </p>
+      <h1 class="hero-text-el delay-1 font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-alabaster leading-[1.04] max-w-4xl tracking-tight drop-shadow-sm">
+        You Deserve <span class="italic font-normal text-champagne-light">Some Rest</span>
+      </h1>
+      <p class="hero-text-el delay-2 mt-6 text-sm md:text-base text-alabaster/80 max-w-xl font-light tracking-wide leading-relaxed">
+        Thoughtfully appointed sanctuaries designed for deep relaxation and effortless living.
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 03 -->
+  <div class="hero-slide absolute inset-0 w-full h-full">
+    <div class="hero-bg absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-[8000ms] ease-out" style="background-image: url('./rv%20(5).jpeg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/40 to-obsidian/95"></div>
+    <div class="absolute inset-0 bg-radial from-transparent via-obsidian/15 to-obsidian/60"></div>
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex flex-col justify-center items-center text-center pt-20 pb-64 md:pb-48 lg:pb-36">
+      <p class="hero-text-el inline-flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.42em] text-champagne mb-6">
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+        Your Private Sanctuary
+        <span class="w-6 h-[1px] bg-champagne/60 hidden sm:inline-block"></span>
+      </p>
+      <h1 class="hero-text-el delay-1 font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-light text-alabaster leading-[1.08] max-w-5xl tracking-tight drop-shadow-sm">
+        Away from the Hustle and Bustle of <span class="italic font-normal text-champagne-light">Daily Life</span>
+      </h1>
+      <p class="hero-text-el delay-2 mt-6 text-sm md:text-base text-alabaster/80 max-w-xl font-light tracking-wide leading-relaxed">
+        Where modern amenities and quiet elegance converge in Lekki’s premier enclave.
+      </p>
+    </div>
+  </div>
+
+  <!-- Desktop Slide Indicators (Bottom-Left) -->
+  <div class="hidden md:flex absolute bottom-32 lg:bottom-36 left-12 lg:left-16 z-20 items-center gap-6">
+    <div class="flex items-center gap-3 text-xs tracking-[0.25em] font-light">
+      <button type="button" onclick="goToSlide(0)" class="slide-indicator text-champagne transition-colors cursor-pointer" data-index="0">01</button>
+      <span class="text-white/25">/</span>
+      <button type="button" onclick="goToSlide(1)" class="slide-indicator text-alabaster/50 hover:text-alabaster transition-colors cursor-pointer" data-index="1">02</button>
+      <span class="text-white/25">/</span>
+      <button type="button" onclick="goToSlide(2)" class="slide-indicator text-alabaster/50 hover:text-alabaster transition-colors cursor-pointer" data-index="2">03</button>
+    </div>
+    <div class="w-24 h-[1px] bg-white/20 overflow-hidden relative">
+      <div id="hero-progress" class="h-full bg-champagne progress-active"></div>
+    </div>
+  </div>
+
+  <!-- Desktop Slide Arrows (Bottom-Right) -->
+  <div class="hidden md:flex absolute bottom-32 lg:bottom-36 right-12 lg:right-16 z-20 items-center gap-3">
+    <button type="button" onclick="prevSlide()" aria-label="Previous slide" class="w-10 h-10 rounded-full border border-white/20 bg-obsidian/20 backdrop-blur-sm flex items-center justify-center text-alabaster/80 hover:border-champagne hover:text-champagne hover:bg-obsidian/50 transition-all cursor-pointer">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+    </button>
+    <button type="button" onclick="nextSlide()" aria-label="Next slide" class="w-10 h-10 rounded-full border border-white/20 bg-obsidian/20 backdrop-blur-sm flex items-center justify-center text-alabaster/80 hover:border-champagne hover:text-champagne hover:bg-obsidian/50 transition-all cursor-pointer">
+      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Integrated Floating Glassmorphic Quick-Booking Bar -->
+  <div class="relative md:absolute bottom-0 md:bottom-8 lg:bottom-10 left-0 right-0 z-30 px-4 md:px-12 lg:px-16 pb-6 md:pb-0 mt-auto">
+    
+    <!-- Mobile Slide Dots -->
+    <div class="flex md:hidden justify-center items-center gap-2.5 mb-4">
+      <button type="button" onclick="goToSlide(0)" aria-label="Slide 1" class="w-6 h-1 rounded-full bg-champagne transition-all"></button>
+      <button type="button" onclick="goToSlide(1)" aria-label="Slide 2" class="w-2 h-1 rounded-full bg-white/30 transition-all"></button>
+      <button type="button" onclick="goToSlide(2)" aria-label="Slide 3" class="w-2 h-1 rounded-full bg-white/30 transition-all"></button>
+    </div>
+
+    <form id="quick-booking-form" class="max-w-6xl mx-auto bg-charcoal/80 backdrop-blur-xl border border-white/15 rounded-sm p-4 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-0 items-center">
+      
+      <div class="flex flex-col border-r border-white/10 pr-4 lg:px-4">
+        <label for="qb-checkin" class="text-[10px] uppercase tracking-[0.25em] text-champagne mb-1.5">Check In</label>
+        <input type="date" id="qb-checkin" class="bg-transparent text-alabaster text-xs md:text-sm outline-none w-full [color-scheme:dark] cursor-pointer" required />
+      </div>
+
+      <div class="flex flex-col lg:border-r border-white/10 lg:px-4">
+        <label for="qb-checkout" class="text-[10px] uppercase tracking-[0.25em] text-champagne mb-1.5">Check Out</label>
+        <input type="date" id="qb-checkout" class="bg-transparent text-alabaster text-xs md:text-sm outline-none w-full [color-scheme:dark] cursor-pointer" required />
+      </div>
+
+      <div class="flex flex-col border-r border-white/10 pr-4 lg:px-4 pt-2 lg:pt-0 border-t lg:border-t-0">
+        <label for="qb-guests" class="text-[10px] uppercase tracking-[0.25em] text-champagne mb-1.5">Guests</label>
+        <select id="qb-guests" class="bg-transparent text-alabaster text-xs md:text-sm outline-none cursor-pointer w-full">
+          <option value="1 Guest" class="bg-obsidian">1 Guest</option>
+          <option value="2 Guests" selected class="bg-obsidian">2 Guests</option>
+          <option value="3 Guests" class="bg-obsidian">3 Guests</option>
+          <option value="4 Guests" class="bg-obsidian">4+ Guests</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col lg:px-4 pt-2 lg:pt-0 border-t border-white/10 lg:border-t-0">
+        <label for="qb-suite" class="text-[10px] uppercase tracking-[0.25em] text-champagne mb-1.5">Residence</label>
+        <select id="qb-suite" class="bg-transparent text-alabaster text-xs md:text-sm outline-none cursor-pointer w-full">
+          <option value="The Signature Studio" class="bg-obsidian">Signature Studio</option>
+          <option value="One-Bedroom Haven" selected class="bg-obsidian">1-Bed Haven</option>
+          <option value="Two-Bedroom Residence" class="bg-obsidian">2-Bed Residence</option>
+          <option value="The Osapa Penthouse" class="bg-obsidian">Osapa Penthouse</option>
+        </select>
+      </div>
+
+      <button type="submit" class="col-span-2 lg:col-span-1 w-full h-full min-h-[48px] py-3.5 px-5 bg-champagne hover:bg-champagne-light active:scale-[0.98] text-obsidian text-[11px] uppercase tracking-[0.2em] font-semibold transition-all rounded-sm flex items-center justify-center gap-2 cursor-pointer lg:ml-2">
+        <span>Check Availability</span>
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </button>
+
+    </form>
+  </div>
+</section>
+
+
+  <!-- ==================== 3. EDITORIAL INTRODUCTION / MANIFESTO ==================== -->
+  <section id="about" class="relative min-h-[680px] md:min-h-[720px] lg:min-h-[760px] overflow-hidden bg-obsidian">
+    <style>
+      #about .about-slide-one,
+      #about .about-slide-two {
+        animation: aboutKenBurns 16s ease-in-out infinite alternate;
+        will-change: transform, opacity;
+      }
+      #about .about-slide-one { animation-name: aboutCrossfadeOne; }
+      #about .about-slide-two { animation-name: aboutCrossfadeTwo; }
+      @keyframes aboutCrossfadeOne {
+        0%, 42% { opacity: 1; transform: scale(1.02) translateX(0); }
+        58%, 100% { opacity: 0; transform: scale(1.09) translateX(-1.5%); }
+      }
+      @keyframes aboutCrossfadeTwo {
+        0%, 42% { opacity: 0; transform: scale(1.09) translateX(1.5%); }
+        58%, 100% { opacity: 1; transform: scale(1.02) translateX(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #about .about-slide-one,
+        #about .about-slide-two { animation: none; }
+        #about .about-slide-two { display: none; }
+      }
+    </style>
+
+    <!-- Quiet, cross-fading hero imagery -->
+    <img src="./rr%20(11).jpeg" alt="Luxury Signature serene living space" class="about-slide-one absolute inset-0 w-full h-full object-cover object-center" />
+    <img src="./p2 " alt="Luxury Signature refined residence" class="about-slide-two absolute inset-0 w-full h-full object-cover object-center" />
+
+    <!-- Cinematic tonal layers keep the editorial text exceptionally clear -->
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/15"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/25"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-16 min-h-[680px] md:min-h-[720px] lg:min-h-[760px] flex items-center py-20">
+      <div class="w-full lg:w-[58%] reveal">
+        <p class="flex items-center gap-4 text-[10px] md:text-[11px] uppercase tracking-[0.38em] text-champagne mb-7">
+          <span class="w-10 h-px bg-champagne"></span>
+          The Philosophy
+        </p>
+
+        <h2 class="font-serif text-[44px] sm:text-5xl md:text-6xl lg:text-[68px] font-light text-alabaster leading-[1.02] tracking-tight max-w-3xl">
+          Luxury That Lets You<br class="hidden sm:block" />
+          <span class="italic text-champagne-light">Rest &amp; Relax</span>
+        </h2>
+
+        <p class="mt-7 md:mt-9 text-base md:text-lg text-alabaster/80 font-light leading-[1.85] max-w-xl">
+          Luxury Signature is where comfort, style, and convenience converge. Indulge in an experience that transcends the ordinary—a curated haven of modern amenities, warm elegance, and unhurried living.
+        </p>
+
+        <div class="mt-10 md:mt-12 grid grid-cols-3 gap-4 sm:gap-7 max-w-xl border-t border-white/15 pt-7">
+          <div>
+            <p class="font-serif text-3xl md:text-4xl text-champagne-light">24/7</p>
+            <p class="mt-1.5 text-[9px] md:text-[10px] uppercase tracking-[0.18em] text-alabaster/60 leading-relaxed">Concierge<br />&amp; Power</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl md:text-4xl text-champagne-light">100%</p>
+            <p class="mt-1.5 text-[9px] md:text-[10px] uppercase tracking-[0.18em] text-alabaster/60 leading-relaxed">Gated<br />Security</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl md:text-4xl text-champagne-light">5.0</p>
+            <p class="mt-1.5 text-[9px] md:text-[10px] uppercase tracking-[0.18em] text-alabaster/60 leading-relaxed">Guest<br />Rating</p>
+          </div>
+        </div>
+
+        <a href="./about.html" class="mt-9 inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-alabaster hover:text-champagne transition-colors link-underline">
+          Discover our story
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Refined signature quote, with enough contrast for the image carousel -->
+      <div class="hidden lg:block absolute right-16 bottom-16 w-[300px] reveal">
+        <div class="bg-obsidian/55 backdrop-blur-md border border-white/15 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+          <span class="block w-8 h-px bg-champagne mb-5"></span>
+          <p class="font-serif italic text-[25px] leading-[1.25] text-alabaster">
+            “Designed for discerning travelers who value serenity over spectacle.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ==================== 4. HOTEL AMENITIES GRID ==================== -->
+  <section class="relative isolate overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-obsidian">
+    <div class="section-image-slider" aria-hidden="true">
+      <img src="./p%20(6).webp" alt="" />
+      <img src="./p%20(12).webp" alt="" />
+      <img src="./p%20(3).webp" alt="" />
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Hotel Amenities</p>
+        <h2 class="font-serif text-4xl md:text-6xl font-light text-alabaster">
+          Everything You <span class="italic text-champagne-light">Need</span>
+        </h2>
+        <p class="mt-5 text-sm text-linen font-light leading-relaxed">
+          A collection of services and spaces designed to make every stay seamless, restful, and memorable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Amenity 01: Airport Pickup -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://i.pinimg.com/736x/da/a5/42/daa542391747471cc6561c0e18dd815c.jpg" alt="Airport pickup service" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="plane" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">01 · Arrival</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">Airport Pickup Services</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              Begin your journey with ease as we offer airport pickup services, ensuring a seamless transition into your home away from home.
+            </p>
+            <div class="amenity-details" id="details-1">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Our chauffeur will meet you at arrivals with a personalized sign, assist with luggage, and transport you in a climate-controlled vehicle. Available 24/7 — simply share your flight details with our concierge.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-1" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Amenity 02: High-Speed Internet -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="./p%20(12).webp" alt="High speed internet access" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="wifi" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">02 · Connectivity</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">High-Speed Internet Access</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              Our WiFi is designed to deliver lightning-fast speeds, ensuring that you can seamlessly stream your favorite shows, video conference with clarity, and download large files in seconds.
+            </p>
+            <div class="amenity-details" id="details-2">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Powered by enterprise-grade fiber and Starlink backup, our network is built for remote executives, content creators, and families alike. With uninterrupted online activities and zero-lag video calls, you stay connected without compromise.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-2" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Amenity 03: Business Center -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="./p%20(2).webp" alt="Business center and services" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="briefcase" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">03 · Productivity</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">Productivity &amp; Services</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              For our business travelers, our fully-equipped business center and high-speed Wi-Fi ensure you can stay connected and productive.
+            </p>
+            <div class="amenity-details" id="details-3">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Let us take care of your business needs while you focus on your work — printing, scanning, private meeting spaces, and secretarial support are available on request. Our concierge can arrange everything from courier services to boardroom setups.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-3" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Amenity 04: Laundry & Housekeeping -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://luxurysignature.com.ng/p%20(4).jpeg" alt="Laundry and housekeeping" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="sparkles" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">04 · Care</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">Laundry &amp; Housekeeping</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              We believe that a clean and comfortable environment is essential for your well-being and relaxation during your stay.
+            </p>
+            <div class="amenity-details" id="details-4">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Our dedicated housekeeping and laundry services are designed to ensure that every aspect of your accommodation experience exceeds your expectations — from fresh linens and meticulous turndown to same-day laundry and dry cleaning, all scheduled around your rhythm.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-4" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Amenity 05: Gym & Spa -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="./p (14).jpeg" alt="Gym and spa" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="dumbbell" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">05 · Wellness</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">Gym &amp; Spa</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              Rejuvenate your body and soul at our world-class spa and wellness center. Pamper yourself with a soothing massage, unwind in the sauna, or maintain your fitness routine in our state-of-the-art gym.
+            </p>
+            <div class="amenity-details" id="details-5">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Our wellness sanctuary offers a curated menu of treatments — deep tissue massage, aromatherapy, and revitalizing facials — alongside a fully equipped fitness studio. Personal trainers and private sessions can be arranged through the concierge.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-5" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Amenity 06: Culinary Delights -->
+        <article class="amenity-card group relative overflow-hidden bg-charcoal border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://i.pinimg.com/736x/d6/d7/26/d6d726bd83a154ab02b3b7a21cd1496a.jpg" alt="Culinary delights" class="amenity-img w-full h-full object-cover" />
+          </div>
+          <div class="p-6 md:p-7">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="utensils-crossed" class="w-5 h-5 text-champagne stroke-[1.25]"></i>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-champagne">06 · Dining</span>
+            </div>
+            <h3 class="font-serif text-2xl text-alabaster mb-2">Culinary Delights</h3>
+            <p class="text-sm text-linen font-light leading-relaxed">
+              Satisfy your culinary cravings at our onsite restaurants and bars. From gourmet dining to casual bites, our talented chefs craft delectable dishes using the freshest ingredients.
+            </p>
+            <div class="amenity-details" id="details-6">
+              <p class="text-sm text-linen font-light leading-relaxed pt-3 border-t border-white/10 mt-4">
+                Don't forget to try our signature cocktails! Private dining, in-residence chef experiences, and bespoke menus for special occasions can be arranged on request — from intimate breakfasts to celebratory dinners.
+              </p>
+            </div>
+            <button type="button" class="amenity-toggle mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline" data-target="details-6" aria-expanded="false">
+              <span class="toggle-label">Read More</span>
+              <i data-lucide="chevron-down" class="chevron w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 4. FEATURED RESIDENCES / SUITES BENTO GRID ==================== -->
+  <section id="suites" class="relative isolate overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-charcoal border-t border-white/5">
+    <div class="section-image-slider" aria-hidden="true">
+      <img src="https://luxurysignature.com.ng/rr%20(6).jpeg" alt="" />
+      <img src="./p%20(6).webp" alt="" />
+      <img src="https://luxurysignature.com.ng/rr%20(1).jpeg" alt="" />
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Curated Residences</p>
+          <h2 class="font-serif text-4xl md:text-6xl font-light text-alabaster">
+            Our Signature <span class="italic text-champagne-light">Suites</span>
+          </h2>
+        </div>
+        <p class="text-sm text-linen max-w-sm font-light leading-relaxed">
+          Each apartment is thoughtfully styled with bespoke furnishings, hotel-grade linens, smart automation, and uninterrupted utility.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+        <!-- Card 1 (Wide Featured) -->
+        <article class="lg:col-span-7 group relative overflow-hidden bg-obsidian border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://luxurysignature.com.ng/rr%20(6).jpeg" alt="Two-Bedroom Residence" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+          </div>
+          <div class="p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">
+                <span>Most Popular</span>
+                <span class="w-1 h-1 rounded-full bg-champagne"></span>
+                <span>2 Bedrooms · 145 sqm</span>
+              </div>
+              <h3 class="font-serif text-3xl text-alabaster">The Two-Bedroom Residence</h3>
+              <div class="flex flex-wrap gap-4 mt-3 text-xs text-linen">
+                <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-champagne"></i> 2 King Beds</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-champagne"></i> Fiber Wi-Fi</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5 text-champagne"></i> 24/7 Power</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="tv" class="w-3.5 h-3.5 text-champagne"></i> 65" Smart TV</span>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3">
+              <p class="font-serif text-2xl text-alabaster">₦220,000 <span class="text-xs font-sans text-linen">/ night</span></p>
+              <button onclick="openBookingModal('Two-Bedroom Residence')" class="text-[11px] uppercase tracking-[0.2em] text-champagne link-underline">
+                Reserve Suite →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="lg:col-span-5 group relative overflow-hidden bg-obsidian border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] lg:aspect-auto lg:h-[315px] overflow-hidden">
+            <img src="./p (6).webp" alt="One-Bedroom Haven" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+          </div>
+          <div class="p-6 md:p-8">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">1 Bedroom · 85 sqm</p>
+            <h3 class="font-serif text-3xl text-alabaster">One-Bedroom Haven</h3>
+            <div class="flex flex-wrap gap-3 mt-3 text-xs text-linen">
+              <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-champagne"></i> King Bed</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-champagne"></i> Starlink</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5 text-champagne"></i> 24/7 Power</span>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+              <p class="font-serif text-2xl text-alabaster">₦150,000 <span class="text-xs font-sans text-linen">/ night</span></p>
+              <button onclick="openBookingModal('One-Bedroom Haven')" class="text-[11px] uppercase tracking-[0.2em] text-champagne link-underline">
+                Reserve →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="lg:col-span-5 group relative overflow-hidden bg-obsidian border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://luxurysignature.com.ng/p%20(22).jpeg" alt="The Signature Studio" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+          </div>
+          <div class="p-6 md:p-8">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">Executive Studio · 55 sqm</p>
+            <h3 class="font-serif text-3xl text-alabaster">The Signature Studio</h3>
+            <div class="flex flex-wrap gap-3 mt-3 text-xs text-linen">
+              <span class="flex items-center gap-1.5"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-champagne"></i> Queen Bed</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-champagne"></i> Kitchenette</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-champagne"></i> Smart Lock</span>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+              <p class="font-serif text-2xl text-alabaster">₦110,000 <span class="text-xs font-sans text-linen">/ night</span></p>
+              <button onclick="openBookingModal('The Signature Studio')" class="text-[11px] uppercase tracking-[0.2em] text-champagne link-underline">
+                Reserve →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 (Wide Penthouse) -->
+        <article class="lg:col-span-7 group relative overflow-hidden bg-obsidian border border-white/5 rounded-sm reveal">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="https://luxurysignature.com.ng/rr%20(1).jpeg" alt="The Osapa Penthouse" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+          </div>
+          <div class="p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">
+                <span>Flagship</span>
+                <span class="w-1 h-1 rounded-full bg-champagne"></span>
+                <span>Penthouse · 220 sqm</span>
+              </div>
+              <h3 class="font-serif text-3xl text-alabaster">The Osapa Penthouse</h3>
+              <div class="flex flex-wrap gap-4 mt-3 text-xs text-linen">
+                <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne"></i> Private Terrace</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5 text-champagne"></i> Chef’s Kitchen</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-champagne"></i> High-Speed Wi-Fi</span>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3">
+              <p class="font-serif text-2xl text-alabaster">₦380,000 <span class="text-xs font-sans text-linen">/ night</span></p>
+              <button onclick="openBookingModal('The Osapa Penthouse')" class="text-[11px] uppercase tracking-[0.2em] text-champagne link-underline">
+                Reserve Suite →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SIGNATURE AMENITIES ==================== -->
+  <section id="amenities" class="relative isolate overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-obsidian">
+    <div class="section-image-slider" aria-hidden="true">
+      <img src="./E%20(1).webp" alt="" />
+      <img src="./p%20(12).webp" alt="" />
+      <img src="./p%20(3).webp" alt="" />
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Effortless Living</p>
+        <h2 class="font-serif text-4xl md:text-6xl font-light text-alabaster">
+          Signature <span class="italic text-champagne-light">Amenities</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="zap" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">24/7 Uninterrupted Power</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">Dual-redundant inverter, solar, and dedicated estate generators guaranteeing seamless electricity around the clock.</p>
+        </div>
+
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="wifi" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">Ultra-Fast Starlink Wi-Fi</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">Enterprise-grade fiber and satellite internet engineered for remote executives, streaming, and zero-lag video calls.</p>
+        </div>
+
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="utensils-crossed" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">Private Chef &amp; Concierge</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">On-demand culinary experiences, airport chauffeur pickups, and dedicated lifestyle assistance tailored to your schedule.</p>
+        </div>
+
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="shield-check" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">Armed Security &amp; Gated Estate</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">Strict access control, 24-hour CCTV surveillance, and discreet estate patrols for complete peace of mind.</p>
+        </div>
+
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="home" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">Smart Home Automation</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">Keyless biometric entry, ambient mood lighting, climate control, and voice-activated entertainment systems.</p>
+        </div>
+
+        <div class="border-t border-white/15 pt-8 reveal group">
+          <i data-lucide="waves" class="w-6 h-6 text-champagne mb-5 stroke-[1.25]"></i>
+          <h3 class="font-serif text-2xl text-alabaster mb-2 group-hover:text-champagne-light transition-colors">Swimming Pool &amp; Gym</h3>
+          <p class="text-sm text-linen font-light leading-relaxed">Unwind in our serene courtyard pool or maintain your routine in our private wellness and fitness studio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ASYMMETRIC EDITORIAL GALLERY ==================== -->
+  <section id="gallery" class="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-charcoal border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Visual Journal</p>
+          <h2 class="font-serif text-4xl md:text-6xl font-light text-alabaster">
+            Inside <span class="italic text-champagne-light">Luxury Signature</span>
+          </h2>
+        </div>
+        <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" class="text-[11px] uppercase tracking-[0.22em] text-champagne flex items-center gap-2 link-underline">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Follow @luxurysignaturehomes
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+        <div class="col-span-2 row-span-2 overflow-hidden rounded-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./E (1).webp" alt="Living room sanctuary" class="w-full h-full object-cover aspect-square md:aspect-auto transition-transform duration-700 group-hover:scale-105" />
+        </div>
+        <div class="overflow-hidden rounded-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./p (12).webp" alt="Minimalist bedroom" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+        </div>
+          <div class="overflow-hidden rounded-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="./p (3).webp" alt="Architectural dining" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        <div class="overflow-hidden rounded-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./p (25).jpeg" alt="Spa bathroom" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+        </div>
+        <div class="overflow-hidden rounded-sm cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="./p (20).jpeg" alt="Warm stone kitchen" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. TESTIMONIAL & LOCATION HIGHLIGHT ==================== -->
+  <section class="py-24 md:py-32 px-6 md:px-12 lg:px-16 bg-obsidian">
+    <div class="max-w-5xl mx-auto text-center reveal">
+      <i data-lucide="quote" class="w-8 h-8 text-champagne/60 mx-auto mb-8 stroke-[1.25]"></i>
+      <blockquote class="font-serif italic text-3xl sm:text-4xl md:text-5xl font-light text-alabaster leading-snug">
+        “The finest short-let experience I’ve had in Lagos. Impeccable aesthetics, whisper-quiet nights, and zero power interruptions. It truly feels like a boutique five-star hotel disguised as home.”
+      </blockquote>
+      <p class="mt-8 text-[11px] uppercase tracking-[0.3em] text-champagne">
+        Adebayo O. — Executive Guest, London &amp; Lagos
+      </p>
+    </div>
+
+    <!-- Osapa London Location Strip -->
+    <div class="max-w-7xl mx-auto mt-24 border border-white/10 bg-charcoal/50 p-8 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-center reveal">
+      <div class="md:col-span-7">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-3">Prime Location</p>
+        <h3 class="font-serif text-3xl md:text-4xl text-alabaster">Osapa London, Lekki, Lagos</h3>
+        <p class="mt-4 text-sm text-linen font-light leading-relaxed max-w-xl">
+          Strategically positioned minutes from Lekki Phase 1, Victoria Island, fine dining lounges, and private beaches—offering instant connectivity while shielding you from the city's rush.
+        </p>
+      </div>
+      <div class="md:col-span-5 flex md:justify-end">
+        <button onclick="openBookingModal()" class="px-8 py-4 bg-champagne hover:bg-champagne-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all rounded-sm">
+          Plan Your Arrival
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. MINIMALIST LUXURY FOOTER ==================== -->
+  <footer id="contact" class="bg-charcoal border-t border-white/10 pt-20 pb-10 px-6 md:px-12 lg:px-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+      <div class="md:col-span-5">
+        <a href="#home" class="font-serif text-3xl tracking-[0.06em] text-alabaster">
+          LUXURY <span class="italic text-champagne font-light">Signature</span>
+        </a>
+        <p class="mt-5 text-sm text-linen font-light leading-relaxed max-w-sm">
+          Fully furnished luxury apartments in Osapa London, Lekki. Where comfort, style, and convenience converge.
+        </p>
+        <div class="mt-6 flex items-center gap-4">
+          <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-alabaster/70 hover:border-champagne hover:text-champagne transition-colors" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-alabaster/70 hover:border-champagne hover:text-champagne transition-colors" aria-label="WhatsApp" onclick="openBookingModal(); return false;">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-champagne mb-5">Navigation</h4>
+        <ul class="space-y-3 text-sm text-linen font-light">
+          <li><a href="#home" class="hover:text-alabaster transition-colors">Home</a></li>
+          <li><a href="#suites" class="hover:text-alabaster transition-colors">Suites &amp; Rooms</a></li>
+          <li><a href="#amenities" class="hover:text-alabaster transition-colors">Amenities</a></li>
+          <li><a href="#gallery" class="hover:text-alabaster transition-colors">Gallery</a></li>
+          <li><a href="#about" class="hover:text-alabaster transition-colors">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-champagne mb-5">Private Dispatch</h4>
+        <p class="text-sm text-linen font-light mb-4">Receive seasonal offers and priority access to our newest residences.</p>
+        <form id="newsletter-form" class="flex border-b border-white/25 pb-2 focus-within:border-champagne transition-colors">
+          <input type="email" placeholder="Your email address" required class="bg-transparent text-sm text-alabaster outline-none w-full placeholder:text-linen/60" />
+          <button type="submit" class="text-[11px] uppercase tracking-[0.2em] text-champagne hover:text-alabaster transition-colors ml-3 whitespace-nowrap">
+            Join
+          </button>
+        </form>
+        <p id="newsletter-msg" class="text-xs text-champagne mt-3 hidden">Thank you for joining the Luxury Signature list.</p>
+        <p class="text-xs text-linen mt-6">
+          Osapa London, Lekki, Lagos · <a href="mailto:reservations@luxurysignaturehomes.com" class="hover:text-alabaster">reservations@luxurysignaturehomes.com</a>
+        </p>
       </div>
     </div>
 
-    <nav class="untree_co--site-mobile-menu">
-      <div class="close-wrap d-flex">
-        <a href="#" class="d-flex ml-auto js-menu-toggle">
-          <span class="close-label">Close</span>
-          <div class="close-times">
-            <span class="bar1"></span>
-            <span class="bar2"></span>
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-linen/70">
+      <p>© 2027 Luxury Signature Homes. All rights reserved.</p>
+      <p>Osapa London · Lagos</p>
+    </div>
+  </footer>
+
+  <!-- ==================== RESERVATION MODAL (Instant WhatsApp) ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-[80] bg-obsidian/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-charcoal border border-white/15 w-full max-w-lg rounded-sm p-8 relative shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-5 right-5 text-linen hover:text-alabaster">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.35em] text-champagne mb-2">Direct Concierge</p>
+      <h3 class="font-serif text-3xl text-alabaster mb-6">Reserve Your Stay</h3>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <div>
+          <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Full Name</label>
+          <input type="text" id="mb-name" required placeholder="Your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Check In</label>
+            <input type="date" id="mb-checkin" required class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
           </div>
-        </a>
-      </div>
-      <div class="site-mobile-inner"></div>
-    </nav>
-
-
-    <div class="untree_co--site-wrap">
-
-      <nav class="untree_co--site-nav js-sticky-nav">
-        <div class="container d-flex align-items-center">
-          <div class="logo-wrap">
-            <a href="index.html" class="untree_co--site-logo">Luxury Signature  </a>
-          </div>
-          <div class="site-nav-ul-wrap text-center d-none d-lg-block">
-            <ul class="site-nav-ul js-clone-nav">
-              <li class="active"><a href="index.html">Home</a></li>
-              <li><a href="rooms.html">Rooms </a></li>
-              <li><a href="amenities.html">Amenities</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
-          </div>
-          <div class="icons-wrap text-md-right">
-
-            <ul class="icons-top d-none d-lg-block">
-              <li class="mr-4">
-                <a href="#" class="js-search-toggle"><span class="icon-search2"></span></a>
-              </li>
-              <li>
-                <a href="#"><span class="icon-facebook"></span></a>
-              </li>
-              <li>
-                <a href="#"><span class="icon-twitter"></span></a>
-              </li>
-              <li>
-                <a href=" https://www.instagram.com/luxurysignaturehomes/"><span class="icon-instagram"></span></a>
-              </li>
-            </ul>
-
-            <!-- Mobile Toggle -->
-            <a href="#" class="d-block d-lg-none burger js-menu-toggle" data-toggle="collapse" data-target="#main-navbar">
-              <span></span>
-            </a>
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Check Out</label>
+            <input type="date" id="mb-checkout" required class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
           </div>
         </div>
-      </nav>
-
-      <div class="untree_co--site-main">
-        
-
-        <div class="owl-carousel owl-hero">
-
-          <div class="untree_co--site-hero overlay" style="background-image: url('rr\ \(2\).jpeg')">
-            <div class="container">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-md-8">
-                  <div class="site-hero-contents text-center" data-aos="fade-up">
-                    <h1 class="hero-heading"> Luxury in the heart of Osapa London </h1>
-                    <div class="sub-text">
-                      <p> A place  leaving  you feeling rejuvenated and pampered.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Residence</label>
+            <select id="mb-suite" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm">
+              <option value="The Signature Studio">Signature Studio</option>
+              <option value="One-Bedroom Haven">One-Bedroom Haven</option>
+              <option value="Two-Bedroom Residence">Two-Bedroom Residence</option>
+              <option value="The Osapa Penthouse">The Osapa Penthouse</option>
+            </select>
           </div>
-
-          <div class="untree_co--site-hero overlay"  style="background-image: url('rr\ \(1\).jpeg')">
-            <div class="container">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-md-7">
-                  <div class="site-hero-contents text-center" data-aos="fade-up">
-                    <h1 class="hero-heading"> You Deserve Some Rest </h1>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Guests</label>
+            <select id="mb-guests" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4+ Guests">4+ Guests</option>
+            </select>
           </div>
-
-         
-
-
-          <div class="untree_co--site-hero overlay" style="background-image: url('rv\ \(5\).jpeg')">
-            <div class="container">
-              <div class="row align-items-center justify-content-center">
-                <div class="col-md-10">
-                  <div class="site-hero-contents text-center" data-aos="fade-up">
-                    <h1 class="hero-heading"> Away from the Hustle and Bustle of Daily Life </h1>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
+        <button type="submit" class="w-full mt-2 py-4 bg-champagne hover:bg-champagne-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all rounded-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Confirm via WhatsApp Concierge</span>
+        </button>
+      </form>
+    </div>
+  </div>
 
-        <div class="untree_co--site-section float-left pb-0 featured-rooms">
+  <!-- ==================== GALLERY LIGHTBOX ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-[85] bg-obsidian/95 backdrop-blur-lg hidden items-center justify-center p-6" onclick="closeLightbox()">
+    <button aria-label="Close lightbox" class="absolute top-6 right-6 text-alabaster hover:text-champagne">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Enlarged residence view" class="max-w-full max-h-[85vh] object-contain rounded-sm shadow-2xl" />
+  </div>
 
-          
-    <script src="js/vendor/jquery-3.3.1.min.js"></script>
-    <script src="js/vendor/popper.min.js"></script>
-    <script src="js/vendor/bootstrap.min.js"></script>
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
 
-    <script src="js/vendor/owl.carousel.min.js"></script>
-    
-    <script src="js/vendor/jarallax.min.js"></script>
-    <script src="js/vendor/jarallax-element.min.js"></script>
-    <script sr c="js/vendor/ofi.min.js"></script>
+    // Default dates for quick booking & modal
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 2);
+    const fmtDate = (d) => d.toISOString().split('T')[0];
+    document.getElementById('qb-checkin').value = fmtDate(today);
+    document.getElementById('qb-checkout').value = fmtDate(tomorrow);
+    document.getElementById('mb-checkin').value = fmtDate(today);
+    document.getElementById('mb-checkout').value = fmtDate(tomorrow);
 
-    <script src="js/vendor/aos.js"></script>
+    // Sticky Header Scroll Behavior
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-obsidian/92', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-3.5');
+        header.classList.remove('py-5');
+      } else {
+        header.classList.remove('bg-obsidian/92', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-3.5');
+        header.classList.add('py-5');
+      }
+    });
 
-    <script src="js/vendor/jquery.lettering.js"></script>
-    <script src="js/vendor/jquery.sticky.js"></script>
+    // Mobile Drawer Toggle
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const toggleMobileDrawer = (open) => {
+      if (open) {
+        mobileDrawer.classList.remove('translate-x-full');
+      } else {
+        mobileDrawer.classList.add('translate-x-full');
+      }
+    };
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileDrawer(true));
+    document.getElementById('mobile-close-btn').addEventListener('click', () => toggleMobileDrawer(false));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileDrawer(false));
+    });
 
-    <script src="js/vendor/TweenMax.min.js"></script>
-    <script src="js/vendor/ScrollMagic.min.js"></script>
-    <script src="js/vendor/scrollmagic.animation.gsap.min.js"></script>
-    <script src="js/vendor/debug.addIndicators.min.js"></script>
+    // Hero Slider Logic
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.slide-indicator');
+    const progressEl = document.getElementById('hero-progress');
+    let currentSlide = 0;
+    let slideTimer;
 
+    function resetProgress() {
+      if (!progressEl) return;
+      progressEl.classList.remove('progress-active');
+      void progressEl.offsetWidth; // Force reflow
+      progressEl.classList.add('progress-active');
+    }
 
-    <script src="js/main.js"></script>
-  </body>
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+
+      indicators.forEach((btn, i) => {
+        if (i === currentSlide) {
+          btn.classList.add('text-champagne');
+          btn.classList.remove('text-alabaster/50');
+        } else {
+          btn.classList.remove('text-champagne');
+          btn.classList.add('text-alabaster/50');
+        }
+      });
+
+      resetProgress();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(nextSlide, 7000);
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    slideTimer = setInterval(nextSlide, 7000);
+
+    // IntersectionObserver for Scroll Reveals
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Booking Modal & WhatsApp Generator
+    const bookingModal = document.getElementById('booking-modal');
+    function openBookingModal(suiteName = '') {
+      if (suiteName) {
+        document.getElementById('mb-suite').value = suiteName;
+      }
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+    }
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+    }
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    // Quick Booking Bar -> Opens Modal pre-filled
+    document.getElementById('quick-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('mb-checkin').value = document.getElementById('qb-checkin').value;
+      document.getElementById('mb-checkout').value = document.getElementById('qb-checkout').value;
+      document.getElementById('mb-guests').value = document.getElementById('qb-guests').value;
+      document.getElementById('mb-suite').value = document.getElementById('qb-suite').value;
+      openBookingModal();
+    });
+
+    // Modal Form -> Instant WhatsApp Message (Replace phone number with yours)
+    const WHATSAPP_NUMBER = '2348000000000';
+    document.getElementById('modal-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('mb-name').value;
+      const checkin = document.getElementById('mb-checkin').value;
+      const checkout = document.getElementById('mb-checkout').value;
+      const suite = document.getElementById('mb-suite').value;
+      const guests = document.getElementById('mb-guests').value;
+
+      const msg = `Hello Luxury Signature Homes, I would like to reserve a stay.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Residence:* ${encodeURIComponent(suite)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Check-in:* ${encodeURIComponent(checkin)}%0A*Check-out:* ${encodeURIComponent(checkout)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      closeBookingModal();
+    });
+
+    // Gallery Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    // Newsletter Feedback
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
 </html>
