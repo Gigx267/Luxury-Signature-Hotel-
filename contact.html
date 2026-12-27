@@ -1,308 +1,620 @@
-
-
-           
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="author" content="Untree.co">
-  <link rel="shortcut icon" href="logo.PNG">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Luxury Signature | Osapa London, Lekki</title>
+  <meta name="description" content="Get in touch with Luxury Signature in Osapa London, Lekki. Reserve your stay, ask questions, or arrange special requests with our concierge." />
 
-  <meta name="description" content="" />
-  <meta name="keywords" content="" />
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:400,500i,700|Roboto:300,400,500,700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E0E0C',
+            charcoal: '#161613',
+            alabaster: '#F4F1EA',
+            champagne: '#C8A97E',
+            'champagne-light': '#DCC39E',
+            linen: '#A39E93',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-    <link rel="stylesheet" href="css/vendor/icomoon/style.css">
-    <link rel="stylesheet" href="css/vendor/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/vendor/aos.css">
-    <link rel="stylesheet" href="css/vendor/animate.min.css">
-    <link rel="stylesheet" href="css/vendor/bootstrap.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Theme Style -->
-    <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Custom Editorial Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0E0E0C; }
+    ::-webkit-scrollbar-thumb { background: #33312C; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8A97E; }
 
-    <title>Luxury signature  </title>
-  </head>
-  <body>
+    /* Subtle Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.03;
+      background-image: radial-gradient(#F4F1EA 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
 
-    <div id="untree_co--overlayer"></div>
-    <div class="loader">
-      <div class="spinner-border text-primary" role="status">
-        <span class="sr-only">Loading...</span>
-      </div>
-    </div>
+    /* Scroll Reveal Utilities */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    <nav class="untree_co--site-mobile-menu">
-      <div class="close-wrap d-flex">
-        <a href="#" class="d-flex ml-auto js-menu-toggle">
-          <span class="close-label">Close</span>
-          <div class="close-times">
-            <span class="bar1"></span>
-            <span class="bar2"></span>
-          </div>
-        </a>
-      </div>
-      <div class="site-mobile-inner"></div>
-    </nav>
+    /* Animated Editorial Underline */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 1px;
+      background-color: #C8A97E;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-underline:hover::after {
+      width: 100%;
+    }
 
+    /* Contact hero subtle slide */
+    .contact-hero-bg {
+      animation: contactKenBurns 20s ease-in-out infinite alternate;
+    }
+    @keyframes contactKenBurns {
+      0% { transform: scale(1.02) translateX(0); }
+      100% { transform: scale(1.09) translateX(-1.5%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-hero-bg { animation: none; }
+    }
 
-    <div class="untree_co--site-wrap">
+    /* Form input dark styling */
+    input, textarea, select {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.2) saturate(0.5);
+      cursor: pointer;
+    }
 
-      <nav class="untree_co--site-nav js-sticky-nav">
-        <div class="container d-flex align-items-center">
-          <div class="logo-wrap">
-            <a href="index.html" class="untree_co--site-logo">Luxury Signature  </a>
-          </div>
-          <div class="site-nav-ul-wrap text-center d-none d-lg-block">
-            <ul class="site-nav-ul js-clone-nav">
-              <li ><a href="index.html">Home</a></li>
-              <li class="active" ><a href="rooms.html">Rooms </a></li>
-              <li ><a href="amenities.html">Amenities</a></li>
-              <li  ><a href="gallery.html">Gallery</a></li>
-              <li  ><a href="about.html">About Us</a></li>
-              <li   ><a href="contact.html">Contact</a></li>
-            </ul>
-          </div>
-          <div class="icons-wrap text-md-right">
+    /* Contact card hover */
+    .contact-card {
+      transition: border-color 0.4s ease, background-color 0.4s ease;
+    }
+    .contact-card:hover {
+      border-color: rgba(200, 169, 126, 0.4);
+      background-color: rgba(22, 22, 19, 0.9);
+    }
 
-            <ul class="icons-top d-none d-lg-block">
-              <li class="mr-4">
-                <a href="#" class="js-search-toggle"><span class="icon-search2"></span></a>
-              </li>
-              <li>
-                <a href="#"><span class="icon-facebook"></span></a>
-              </li>
-              <li>
-                <a href="#"><span class="icon-twitter"></span></a>
-              </li>
-              <li>
-                <a href=" https://www.instagram.com/luxurysignaturehomes/"><span class="icon-instagram"></span></a>
-              </li>
+    /* Map placeholder hover */
+    .map-frame {
+      transition: filter 0.6s ease, border-color 0.4s ease;
+      filter: grayscale(0.6) contrast(1.1);
+    }
+    .map-frame:hover {
+      filter: grayscale(0) contrast(1);
+    }
 
-            <!-- Mobile Toggle -->
-            <a href="#" class="d-block d-lg-none burger js-menu-toggle" data-toggle="collapse" data-target="#main-navbar">
-              <span></span>
-            </a>
-          </div>
-        </div>
+    /* Instagram strip hover */
+    .ig-tile img {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .ig-tile:hover img {
+      transform: scale(1.07);
+    }
+    .ig-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(14,14,12,0.35);
+      transition: background 0.5s ease;
+    }
+    .ig-tile:hover::after {
+      background: rgba(14,14,12,0.05);
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-alabaster font-sans antialiased selection:bg-champagne selection:text-obsidian overflow-x-hidden">
+  <!-- Subtle Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ==================== 1. HEADER / STICKY NAVIGATION ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12 lg:px-16">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="./index.html" class="group flex flex-col leading-none">
+        <span class="font-serif text-2xl md:text-[26px] tracking-[0.06em] text-alabaster font-normal">
+          LUXURY <span class="italic text-champagne font-light">Signature</span>
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.35em] text-linen mt-1 group-hover:text-champagne transition-colors">
+          Osapa London · Lekki
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-9 text-[11px] uppercase tracking-[0.22em] text-alabaster/80">
+        <a href="./index.html" class="link-underline hover:text-alabaster transition-colors">Home</a>
+        <a href="./rooms.html" class="link-underline hover:text-alabaster transition-colors">Suites</a>
+        <a href="./amenities.html" class="link-underline hover:text-alabaster transition-colors">Amenities</a>
+        <a href="./gallery.html" class="link-underline hover:text-alabaster transition-colors">Gallery</a>
+        <a href="./about.html" class="link-underline hover:text-alabaster transition-colors">About Us</a>
+        <a href="./contact.html" class="link-underline hover:text-alabaster transition-colors text-champagne">Contact</a>
       </nav>
 
-      <main class="untree_co--site-main">
-        
+      <!-- Desktop CTA & Social -->
+      <div class="hidden lg:flex items-center gap-6">
+        <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-alabaster/70 hover:text-champagne transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <button onclick="openBookingModal()" class="px-6 py-2.5 border border-champagne/60 text-[11px] uppercase tracking-[0.2em] text-alabaster hover:bg-champagne hover:text-obsidian transition-all duration-300 rounded-sm">
+          Reserve Your Stay
+        </button>
+      </div>
 
-        <div class="untree_co--site-hero inner-page bg-light" style="background-color: #fff;">
-          <div class="container">
-            <div class="row align-items-center">
-              <div class="col-md-9">
-                <div class="site-hero-contents" data-aos="fade-up">
-                  <h1 class="hero-heading">Contact Us</h1>
-                  <div class="sub-text w-75">
-                    <p>
-                      Don't hesitate to reach out with any questions, comments, or requests you may have. We look forward to hearing from you!
-                    </p> 
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="untree_co--site-section">
-          <div class="container">
-            
-              <div class="row">
-                <div class="col-12" data-aos="fade-up">
-                  <h2 class="display-4 mb-5">Fill the form</h2>
-                </div>
-                <div class="col-md-6 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
-                  
-                  <form action="#">
-                    <div class="form-group">
-                      <label for="name">Your Name *</label>
-                      <input type="text" class="form-control" id="name">
-                    </div>
-                    <div class="form-group">
-                      <label for="email2">Your Email *</label>
-                      <input type="text" class="form-control" id="email2">
-                    </div>
-                    <div class="form-group">
-                      <label for="subject">Subject</label>
-                      <input type="text" class="form-control" id="subject">
-                    </div>
-                    <div class="form-group">
-                      <label for="message">Message *</label>
-                      <textarea name="message" class="form-control" id="message" cols="30" rows="10"></textarea>
-                    </div>
-                    <div class="form-group">
-                      <input type="submit" value="Send" class="btn btn-black px-5 text-white">
-                    </div>
-                  </form>
-                </div>
-                <div class="col-md-4 ml-auto"  data-aos="fade-up" data-aos-delay="200">
-                  <div class="media-29190">
-                    <span class="label">Email</span>
-                    <p><a href="#">luxurysignature@gmail.com</a></p>
-                  </div>
-                  <div class="media-29190">
-                    <span class="label">Phone</span>
-                    <p><a href="#">+234 903 858 8186</a></p>
-                  </div>
-                  <div class="media-29190">
-                    <span class="label">Address</span>
-                    <p>Osapa London Lekki Lagos </p>
-                  </div>
-                  <div class="media-29190">
-                    <span class="label">Social</span>
-                    <ul class="icons-top icons-dark">
-                      <li>
-                        <a href="#"><span class="icon-facebook"></span></a>
-                      </li>
-                      <li>
-                        <a href="#"><span class="icon-twitter"></span></a>
-                      </li>
-                      <li>
-                        <a href="https://www.instagram.com/luxurysignaturehomes/"><span class="icon-instagram"></span></a>
-                      </li>
-                      <li>
-                       
-                      </li>
-                    </ul>
-                  </div>
-                </div>
+      <!-- Mobile Hamburger Trigger -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 text-alabaster hover:text-champagne transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
 
-              </div>
-            
-          </div>
-        </div>
-
-        <div class="untree_co--site-section py-5 bg-body-darker cta">
-          <div class="container">
-            <div class="row">
-              <div class="col-12 text-center">
-                <h3 class="m-0 p-0">If you have any special requests, please feel free to call us. <a href="tel://+234 903 858 8186">+234 903 858 8186</a></h3>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </main>
-      <footer class="untree_co--site-footer">
-
-        <div class="container">
-          <div class="row">
-            <div class="col-md-4 pr-md-5">
-              <h3>About Us</h3>
-              <p>  
-
-              </p>Luxury Signature Indulge in an experience that transcends the ordinary, where comfort, style, and convenience converge to create the perfect hotel room retreat. Book now to elevate your stay to new heights of luxury and relaxatione our fully furnished apartments are a  curated  haven that combines modern amenities with a touch of elegance to make your stay truly memorable.
-              <p><a href="about.html" class="readmore">Read more</a></p>
-            </div>
-            <div class="col-md-8 ml-auto">
-              <div class="row">
-                <div class="col-md-3">
-                  <h3>Navigation</h3>
-                  <ul class="list-unstyled">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="rooms.html">Rooms</a></li>
-                    <li><a href="amenities.html">Amenities</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                  </ul>
-                </div>
-                <div class="col-md-9 ml-auto">
-                  <div class="row mb-3">
-                    <div class="col-md-6">
-                      <h3>Address</h3>
-                      <address>Osapa London Lekki Lagos </address>
-                    </div>
-                    <div class="col-md-6">
-                      <h3>Telephone</h3>
-                      <p>
-                        <a href="#">+234 903 858 8186</a> <br>
-                 
-                      </p>
-                    </div>
-                  </div>
-
-                  <h3 class="mb-0">Subscribe </h3>
-                  <p>Be the first to know our latest updates and discounts !</p>
-                  <form action="#" method="" class="form-subscribe">
-                    <div class="form-group d-flex">
-                      <input type="email" class="form-control mr-2" placeholder="Enter your email">
-                      <input type="submit" value="Subscribe" class="btn btn-black px-4 text-white">
-                    </div>
-                  </form>
-                </div>
-                
-              </div>
-            </div>
-          </div>
-          <div class="row mt-5 pt-5 align-items-center">
-            <div class="col-md-6 text-md-left">
-              <!-- Link back to Untree.co can't be removed. Template is licensed under CC BY 3.0. If you purchased a license you can remove this. -->
-              <p>
-               
-              </p>
-            <!-- Link back to Untree.co can't be removed. Template is licensed under CC BY 3.0. If you purchased a license you can remove this. -->
-            </div>
-            <div class="col-md-6 text-md-right">
-              <ul class="icons-top icons-dark">
-              
-           
-              </li>
-              <li>
-             
-              </li>
-            </ul>
-
-            </div>
-          </div>
-        </div>
-        
-      </footer>
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-xl transform translate-x-full transition-transform duration-500 flex flex-col justify-between p-8 lg:hidden">
+    <div class="flex items-center justify-between">
+      <span class="font-serif text-2xl tracking-[0.06em] text-alabaster">
+        LUXURY <span class="italic text-champagne font-light">Signature</span>
+      </span>
+      <button id="mobile-close-btn" aria-label="Close menu" class="p-2 text-alabaster hover:text-champagne">
+        <i data-lucide="x" class="w-7 h-7"></i>
+      </button>
     </div>
 
-    <!-- Search -->
-    <div class="search-wrap">
-      <a href="#" class="close-search js-search-toggle">
-        <span>Close</span>
-      </a>
-      <div class="container">
-        <div class="row justify-content-center align-items-center text-center">
-          <div class="col-md-12">
-            <form action="#">
-              <input type="search" name="s" id="s" placeholder="Type a keyword and hit enter..."  autocomplete="false">
-            </form>    
+    <nav class="flex flex-col gap-6 font-serif text-4xl font-light text-alabaster/90">
+      <a href="./index.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Home</a>
+      <a href="./rooms.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Suites &amp; Rooms</a>
+      <a href="./amenities.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Amenities</a>
+      <a href="./gallery.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">Gallery</a>
+      <a href="./about.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all">About Us</a>
+      <a href="./contact.html" class="mobile-nav-link hover:text-champagne hover:italic transition-all text-champagne">Contact</a>
+    </nav>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col gap-4">
+      <button onclick="openBookingModal(); toggleMobileDrawer(false);" class="w-full py-4 bg-champagne text-obsidian text-xs uppercase tracking-[0.22em] font-medium rounded-sm">
+        Reserve Your Stay
+      </button>
+      <div class="flex items-center justify-between text-xs text-linen tracking-widest uppercase">
+        <span>Osapa London, Lekki</span>
+        <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" class="text-champagne flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i> @luxurysignaturehomes
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. CONTACT HERO ==================== -->
+  <section id="contact-hero" class="relative min-h-[56svh] lg:min-h-[540px] overflow-hidden bg-obsidian flex items-center">
+    <img src="./E%20(1).webp" alt="Luxury Signature residence living area" class="contact-hero-bg absolute inset-0 w-full h-full object-cover object-center" />
+
+    <!-- Cinematic tonal layers -->
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/88 to-obsidian/35"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40"></div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-16 pt-32 pb-16">
+      <p class="reveal flex items-center gap-4 text-[10px] md:text-[11px] uppercase tracking-[0.38em] text-champagne mb-7">
+        <span class="w-10 h-px bg-champagne"></span>
+        We're Here For You
+      </p>
+      <h1 class="reveal font-serif text-[44px] sm:text-5xl md:text-6xl lg:text-[74px] font-light text-alabaster leading-[1.02] tracking-tight max-w-4xl">
+        Get in <span class="italic text-champagne-light">Touch</span>
+      </h1>
+      <p class="reveal mt-7 md:mt-9 text-base md:text-lg text-alabaster/80 font-light leading-[1.85] max-w-2xl">
+        Whether you're planning a stay, arranging a special request, or simply curious about life at Luxury Signature — our concierge is ready to assist.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CONTACT INFO CARDS ==================== -->
+  <section class="relative py-20 md:py-28 px-6 md:px-12 lg:px-16 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Phone -->
+        <div class="contact-card border border-white/10 bg-charcoal/60 p-8 rounded-sm reveal">
+          <i data-lucide="phone" class="w-6 h-6 text-champagne mb-6 stroke-[1.25]"></i>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-champagne mb-3">Call Us</p>
+          <h3 class="font-serif text-2xl text-alabaster mb-2">Direct Line</h3>
+          <a href="tel:+2349038588186" class="text-sm text-linen hover:text-alabaster transition-colors block mb-1">+234 903 858 8186</a>
+          <p class="text-xs text-linen/70 mt-3">Available 24/7 for reservations &amp; special requests.</p>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card border border-white/10 bg-charcoal/60 p-8 rounded-sm reveal">
+          <i data-lucide="mail" class="w-6 h-6 text-champagne mb-6 stroke-[1.25]"></i>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-champagne mb-3">Email Us</p>
+          <h3 class="font-serif text-2xl text-alabaster mb-2">Reservations</h3>
+          <a href="mailto:reservations@luxurysignaturehomes.com" class="text-sm text-linen hover:text-alabaster transition-colors block break-all">reservations@luxurysignaturehomes.com</a>
+          <p class="text-xs text-linen/70 mt-3">We respond within a few hours, every day.</p>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-card border border-white/10 bg-charcoal/60 p-8 rounded-sm reveal">
+          <i data-lucide="map-pin" class="w-6 h-6 text-champagne mb-6 stroke-[1.25]"></i>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-champagne mb-3">Visit Us</p>
+          <h3 class="font-serif text-2xl text-alabaster mb-2">Osapa London</h3>
+          <p class="text-sm text-linen leading-relaxed">Osapa London, Lekki, Lagos, Nigeria</p>
+          <p class="text-xs text-linen/70 mt-3">Minutes from Lekki Phase 1 &amp; Victoria Island.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CONTACT FORM + MAP ==================== -->
+  <section class="relative py-20 md:py-28 px-6 md:px-12 lg:px-16 bg-charcoal border-y border-white/5">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <!-- Form Column -->
+      <div class="lg:col-span-7 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Send a Message</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-light text-alabaster mb-4">
+          Let's Plan Your <span class="italic text-champagne-light">Stay</span>
+        </h2>
+        <p class="text-sm text-linen font-light leading-relaxed mb-10 max-w-lg">
+          Fill in the form below and our concierge team will get back to you promptly. For immediate assistance, call or WhatsApp us directly.
+        </p>
+
+        <form id="contact-form" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="cf-name" class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-2">Full Name</label>
+              <input type="text" id="cf-name" required placeholder="Your name" class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-alabaster outline-none focus:border-champagne rounded-sm transition-colors" />
+            </div>
+            <div>
+              <label for="cf-email" class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-2">Email Address</label>
+              <input type="email" id="cf-email" required placeholder="you@email.com" class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-alabaster outline-none focus:border-champagne rounded-sm transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="cf-phone" class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-2">Phone (Optional)</label>
+              <input type="tel" id="cf-phone" placeholder="+234 ..." class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-alabaster outline-none focus:border-champagne rounded-sm transition-colors" />
+            </div>
+            <div>
+              <label for="cf-subject" class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-2">Subject</label>
+              <select id="cf-subject" class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-alabaster outline-none focus:border-champagne rounded-sm transition-colors">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Reservation Request">Reservation Request</option>
+                <option value="Special Request">Special Request</option>
+                <option value="Airport Pickup">Airport Pickup</option>
+                <option value="Corporate / Long Stay">Corporate / Long Stay</option>
+                <option value="Feedback">Feedback</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cf-message" class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-2">Your Message</label>
+            <textarea id="cf-message" rows="5" required placeholder="Tell us how we can assist you..." class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-alabaster outline-none focus:border-champagne rounded-sm transition-colors resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
+            <button type="submit" class="px-8 py-4 bg-champagne hover:bg-champagne-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all rounded-sm flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Send Message
+            </button>
+            <p class="text-xs text-linen/70">Or reach us instantly on <a href="https://wa.me/2349038588186" target="_blank" rel="noopener noreferrer" class="text-champagne link-underline">WhatsApp</a>.</p>
+          </div>
+
+          <p id="contact-form-msg" class="text-sm text-champagne hidden pt-2">
+            <i data-lucide="check-circle" class="w-4 h-4 inline mr-1.5"></i>
+            Thank you — your message has been received. Our concierge will respond shortly.
+          </p>
+        </form>
+      </div>
+
+      <!-- Map / Visual Column -->
+      <div class="lg:col-span-5 reveal">
+        <div class="relative overflow-hidden rounded-sm border border-white/10">
+          <!-- Stylized map placeholder using a dark satellite/street image -->
+          <div class="map-frame relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] bg-obsidian">
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" alt="Map of Osapa London, Lekki area" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7">
+              <p class="text-[10px] uppercase tracking-[0.3em] text-champagne mb-2">Our Location</p>
+              <h3 class="font-serif text-2xl text-alabaster mb-1">Osapa London, Lekki</h3>
+              <p class="text-xs text-linen/80">Lagos, Nigeria</p>
+              <a href="https://maps.google.com/?q=Osapa+London+Lekki+Lagos" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne link-underline">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                Open in Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick concierge note -->
+        <div class="mt-6 border border-white/10 bg-obsidian/60 p-6 rounded-sm">
+          <div class="flex items-start gap-4">
+            <i data-lucide="clock" class="w-5 h-5 text-champagne mt-0.5 stroke-[1.25]"></i>
+            <div>
+              <h4 class="font-serif text-xl text-alabaster mb-1">Concierge Hours</h4>
+              <p class="text-sm text-linen font-light leading-relaxed">
+                Our team is available 24 hours a day, 7 days a week — including airport pickups, late check-ins, and last-minute requests.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <script src="js/vendor/jquery-3.3.1.min.js"></script>
-    <script src="js/vendor/popper.min.js"></script>
-    <script src="js/vendor/bootstrap.min.js"></script>
+ 
 
-    <script src="js/vendor/owl.carousel.min.js"></script>
-    
-    <script src="js/vendor/jarallax.min.js"></script>
-    <script src="js/vendor/jarallax-element.min.js"></script>
-    <script sr c="js/vendor/ofi.min.js"></script>
+  <!-- ==================== 6. CONCIERGE CALLOUT ==================== -->
+  <section class="py-20 md:py-28 px-6 md:px-12 lg:px-16 bg-charcoal border-t border-white/5">
+    <div class="max-w-5xl mx-auto text-center reveal">
+      <i data-lucide="phone-call" class="w-8 h-8 text-champagne/60 mx-auto mb-8 stroke-[1.25]"></i>
+      <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Special Requests</p>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-alabaster leading-snug max-w-3xl mx-auto">
+        If you have any special requests, please feel free to call us.
+      </h2>
+      <a href="tel:+2349038588186" class="mt-8 inline-block font-serif text-2xl md:text-3xl text-champagne-light hover:text-champagne transition-colors link-underline">
+        +234 903 858 8186
+      </a>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <button onclick="openBookingModal()" class="px-8 py-4 bg-champagne hover:bg-champagne-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all rounded-sm">
+          Reserve Your Stay
+        </button>
+        <a href="https://wa.me/2349038588186" target="_blank" rel="noopener noreferrer" class="px-8 py-4 border border-champagne/60 text-[11px] uppercase tracking-[0.2em] text-alabaster hover:bg-champagne hover:text-obsidian transition-all duration-300 rounded-sm flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp Concierge
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <script src="js/vendor/aos.js"></script>
+  <!-- ==================== 7. MINIMALIST LUXURY FOOTER ==================== -->
+  <footer id="contact" class="bg-charcoal border-t border-white/10 pt-20 pb-10 px-6 md:px-12 lg:px-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+      <div class="md:col-span-5">
+        <a href="./index.html" class="font-serif text-3xl tracking-[0.06em] text-alabaster">
+          LUXURY <span class="italic text-champagne font-light">Signature</span>
+        </a>
+        <p class="mt-5 text-sm text-linen font-light leading-relaxed max-w-sm">
+          Fully furnished luxury apartments in Osapa London, Lekki. Where comfort, style, and convenience converge.
+        </p>
+        <div class="mt-6 flex items-center gap-4">
+          <a href="https://www.instagram.com/luxurysignaturehomes/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-alabaster/70 hover:border-champagne hover:text-champagne transition-colors" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-alabaster/70 hover:border-champagne hover:text-champagne transition-colors" aria-label="WhatsApp" onclick="openBookingModal(); return false;">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
 
-    <script src="js/vendor/jquery.lettering.js"></script>
-    <script src="js/vendor/jquery.sticky.js"></script>
+      <div class="md:col-span-3">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-champagne mb-5">Navigation</h4>
+        <ul class="space-y-3 text-sm text-linen font-light">
+          <li><a href="./index.html" class="hover:text-alabaster transition-colors">Home</a></li>
+          <li><a href="./rooms.html" class="hover:text-alabaster transition-colors">Suites &amp; Rooms</a></li>
+          <li><a href="./amenities.html" class="hover:text-alabaster transition-colors">Amenities</a></li>
+          <li><a href="./gallery.html" class="hover:text-alabaster transition-colors">Gallery</a></li>
+          <li><a href="./about.html" class="hover:text-alabaster transition-colors">About Us</a></li>
+          <li><a href="./contact.html" class="hover:text-alabaster transition-colors text-champagne">Contact</a></li>
+        </ul>
+      </div>
 
-    <script src="js/vendor/TweenMax.min.js"></script>
-    <script src="js/vendor/ScrollMagic.min.js"></script>
-    <script src="js/vendor/scrollmagic.animation.gsap.min.js"></script>
-    <script src="js/vendor/debug.addIndicators.min.js"></script>
+      <div class="md:col-span-4">
+        <h4 class="text-[11px] uppercase tracking-[0.25em] text-champagne mb-5">Private Dispatch</h4>
+        <p class="text-sm text-linen font-light mb-4">Receive seasonal offers and priority access to our newest residences.</p>
+        <form id="newsletter-form" class="flex border-b border-white/25 pb-2 focus-within:border-champagne transition-colors">
+          <input type="email" placeholder="Your email address" required class="bg-transparent text-sm text-alabaster outline-none w-full placeholder:text-linen/60" />
+          <button type="submit" class="text-[11px] uppercase tracking-[0.2em] text-champagne hover:text-alabaster transition-colors ml-3 whitespace-nowrap">
+            Join
+          </button>
+        </form>
+        <p id="newsletter-msg" class="text-xs text-champagne mt-3 hidden">Thank you for joining the Luxury Signature list.</p>
+        <p class="text-xs text-linen mt-6">
+          Osapa London, Lekki, Lagos · <a href="mailto:reservations@luxurysignaturehomes.com" class="hover:text-alabaster">reservations@luxurysignaturehomes.com</a>
+        </p>
+      </div>
+    </div>
 
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-linen/70">
+      <p>© 2027 Luxury Signature Homes. All rights reserved.</p>
+      <p>Osapa London · Lagos</p>
+    </div>
+  </footer>
 
-    <script src="js/main.js"></script>
-  </body>
+  <!-- ==================== RESERVATION MODAL (Instant WhatsApp) ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-[80] bg-obsidian/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-charcoal border border-white/15 w-full max-w-lg rounded-sm p-8 relative shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-5 right-5 text-linen hover:text-alabaster">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.35em] text-champagne mb-2">Direct Concierge</p>
+      <h3 class="font-serif text-3xl text-alabaster mb-6">Reserve Your Stay</h3>
+
+      <form id="modal-booking-form" class="space-y-4">
+        <div>
+          <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Full Name</label>
+          <input type="text" id="mb-name" required placeholder="Your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Check In</label>
+            <input type="date" id="mb-checkin" required class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Check Out</label>
+            <input type="date" id="mb-checkout" required class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Residence</label>
+            <select id="mb-suite" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm">
+              <option value="Studio Apartment">Studio Apartment</option>
+              <option value="1 Bedroom Apartment">1 Bedroom Apartment</option>
+              <option value="2 Bedroom Penthouse">2 Bedroom Penthouse</option>
+              <option value="3 Bedroom Penthouse">3 Bedroom Penthouse</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-[0.2em] text-linen block mb-1.5">Guests</label>
+            <select id="mb-guests" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-alabaster outline-none focus:border-champagne rounded-sm">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4+ Guests">4+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full mt-2 py-4 bg-champagne hover:bg-champagne-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all rounded-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Confirm via WhatsApp Concierge</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Default dates for modal
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 2);
+    const fmtDate = (d) => d.toISOString().split('T')[0];
+    document.getElementById('mb-checkin').value = fmtDate(today);
+    document.getElementById('mb-checkout').value = fmtDate(tomorrow);
+
+    // Sticky Header Scroll Behavior
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('bg-obsidian/92', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-3.5');
+        header.classList.remove('py-5');
+      } else {
+        header.classList.remove('bg-obsidian/92', 'backdrop-blur-lg', 'border-b', 'border-white/10', 'py-3.5');
+        header.classList.add('py-5');
+      }
+    });
+
+    // Mobile Drawer Toggle
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const toggleMobileDrawer = (open) => {
+      if (open) {
+        mobileDrawer.classList.remove('translate-x-full');
+      } else {
+        mobileDrawer.classList.add('translate-x-full');
+      }
+    };
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileDrawer(true));
+    document.getElementById('mobile-close-btn').addEventListener('click', () => toggleMobileDrawer(false));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileDrawer(false));
+    });
+
+    // IntersectionObserver for Scroll Reveals
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Booking Modal & WhatsApp Generator
+    const bookingModal = document.getElementById('booking-modal');
+    function openBookingModal(suiteName = '') {
+      if (suiteName) {
+        document.getElementById('mb-suite').value = suiteName;
+      }
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+    }
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+    }
+    bookingModal.addEventListener('click', (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    // Modal Form -> Instant WhatsApp Message
+    const WHATSAPP_NUMBER = '2349038588186';
+    document.getElementById('modal-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('mb-name').value;
+      const checkin = document.getElementById('mb-checkin').value;
+      const checkout = document.getElementById('mb-checkout').value;
+      const suite = document.getElementById('mb-suite').value;
+      const guests = document.getElementById('mb-guests').value;
+
+      const msg = `Hello Luxury Signature Homes, I would like to reserve a stay.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Residence:* ${encodeURIComponent(suite)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Check-in:* ${encodeURIComponent(checkin)}%0A*Check-out:* ${encodeURIComponent(checkout)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      closeBookingModal();
+    });
+
+    // Contact Form Submission
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value;
+      const email = document.getElementById('cf-email').value;
+      const phone = document.getElementById('cf-phone').value;
+      const subject = document.getElementById('cf-subject').value;
+      const message = document.getElementById('cf-message').value;
+
+      // For demonstration, we show a thank-you message.
+      // In production, you could send this data to an email service or backend.
+      document.getElementById('contact-form-msg').classList.remove('hidden');
+      e.target.reset();
+
+      // Optionally log the data
+      console.log('Contact form submitted:', { name, email, phone, subject, message });
+    });
+
+    // Newsletter Feedback
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
 </html>
